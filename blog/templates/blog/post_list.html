@@ -1,0 +1,161 @@
+{% extends 'blog/base.html' %}
+{% comment %} 
+
+{% block title %}
+    All Posts
+{% endblock %}
+
+{% block content %}
+
+    <h2>Latest Posts</h2>
+
+    {% for post in page_obj %}
+
+        <article>
+            <h3>{{ post.title }}</h3>
+
+            <p>
+                Category: {{ post.category.name }}
+            </p>
+
+            <p>
+                Author: {{ post.author.username }}
+            </p>
+
+            <p>
+                Created: {{ post.created_at }}
+            </p>
+        </article>
+
+    {% empty %}
+
+        <p>No published posts available.</p>
+
+    {% endfor %}
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">
+            Previous
+        </a>
+    {% endif %}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">
+            Next
+        </a>
+    {% endif %}
+
+{% endblock %} {% endcomment %}
+
+
+
+{% block title %}
+
+    {% if category %}
+        {{ category.name }} Posts
+    {% else %}
+        Latest Posts
+    {% endif %}
+
+{% endblock %}
+
+
+{% block content %}
+
+
+    {% if category %}
+
+        <h2 class="page-title">
+            Posts in {{ category.name }}
+        </h2>
+
+    {% else %}
+
+        <h2 class="page-title">
+            Latest Posts
+        </h2>
+
+    {% endif %}
+
+
+
+    {% for post in page_obj %}
+
+        <article class="post-card">
+
+            <div class="post-header">
+
+                <span class="category">
+                    {{ post.category.name }}
+                </span>
+
+                <span class="date">
+                    {{ post.created_at|date:"M d, Y" }}
+                </span>
+
+            </div>
+
+
+            <h3>
+
+                <a href="{% url 'post_detail' post.slug %}">
+                    {{ post.title }}
+                </a>
+
+            </h3>
+
+
+            <p class="author">
+                By {{ post.author.username }}
+            </p>
+
+
+            <a
+                class="read-more"
+                href="{% url 'post_detail' post.slug %}"
+            >
+                Read More →
+            </a>
+
+        </article>
+
+
+    {% empty %}
+
+        <div class="empty">
+            No published posts available.
+        </div>
+
+    {% endfor %}
+
+
+
+    {% if page_obj.has_previous or page_obj.has_next %}
+
+        <div class="pagination">
+
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page={{ page_obj.previous_page_number }}">
+                    ← Previous
+                </a>
+
+            {% endif %}
+
+
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}">
+                    Next →
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    {% endif %}
+
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block content %}
+
+    <article class="post-detail">
+
+        <div class="post-detail-header">
+
+            <span class="category">
+                {{ post.category.name }}
+            </span>
+
+            <span class="date">
+                {{ post.created_at|date:"M d, Y" }}
+            </span>
+
+        </div>
+
+        <h1>
+            {{ post.title }}
+        </h1>
+
+        <p class="author">
+            By {{ post.author.username }}
+        </p>
+
+        <div class="post-content">
+            {{ post.content|linebreaks }}
+        </div>
+
+        <a href="/" class="back-home">
+            ← Back to Posts
+        </a>
+
+    </article>
+
+{% endblock %}
